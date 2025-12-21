@@ -1,0 +1,21 @@
+
+[URL Rewrite]
+
+# Safari全能搜索(改自TributePaulWalker)
+# 以下为Safari全能搜索、需要把Safari的搜索引擎设置为：DuckDuckGo
+
+# gm (Google图片)
+^https:\/\/bing.com\/\?q=gm\+([^&]+).+ https://www.google.com/search?&tbm=isch&q=$1 302
+
+
+# ytb (YouTube)
+^https:\/\/bing.com\/\?q=ytb\+([^&]+).+ https://www.youtube.com/results?search_query=$1 302
+
+# bi (必应)
+^https:\/\/bing.com\/\?q=bi\+([^&]+).+ https://bing.com/search?q=$1 302
+
+# gg(Google)
+^https:\/\/bing.com\/\?q=gg\+([^&]+).+ https://www.google.com/search?q=$1 302
+
+[MITM]
+hostname = www.bing.com
