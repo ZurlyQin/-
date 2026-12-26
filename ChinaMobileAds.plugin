@@ -1,0 +1,36 @@
+#!name = 中国移动去广告（墨鱼版）
+#!desc = 过滤开屏、首页、我的页面及钱包等处的广告。底栏「爱购」和「娱乐」保留入口，点击显示空白页。需启用脚本和 MitM。
+#!author = @ddgksf2013（原规则与主脚本）, ZurlyQin（Loon 适配）
+#!homepage = https://github.com/ZurlyQin/-/blob/Plugins/ChinaMobileAds.plugin
+#!date = 2026-12-26
+#!tag = 去广告,中国移动
+
+# 原版 V1.0.2（2026-12-04） · https://ddgksf2013.top/rewrite/ChinaMobileAds.conf
+# 主脚本由原作者维护，空白页与 JSON 过滤由同仓库的 ChinaMobileAds.js 处理。
+
+[Script]
+
+# 在本地返回空白页，仅匹配指定入口
+http-request ^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$) script-path=https://raw.githubusercontent.com/ZurlyQin/-/Plugins/ChinaMobileAds.js, requires-body=false, timeout=10, tag=中国移动 · 爱购与娱乐占位页
+http-request ^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^\x23]*&)?channelCode=P00000008211(&|$) script-path=https://raw.githubusercontent.com/ZurlyQin/-/Plugins/ChinaMobileAds.js, requires-body=false, timeout=10, tag=中国移动 · 爱购指定渠道
+
+# 中国移动 App
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 开屏广告
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/bottomNavigationService\/getNavigationInfo(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 底部导航
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/getNavigation(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 初始导航
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homePage\/getTopAreaList(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 首页推广
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 我的页面
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/mypage\/getMyPageWaterFall(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 我的推荐流
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/multipleInterfaces\/aggregationData(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 首页弹窗与悬浮窗
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homepagePopup\/getSortInfo(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 弹窗排序
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/dropsAdverService\/getDropsAdverNew(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 下拉广告
+http-response ^https:\/\/apm\.app\.coc\.10086\.cn\/biz-orange\/DN\/titleBar\/getMetaverse(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 标题栏推广
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverListNew(?:\?|$) script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, timeout=10, tag=中国移动 · 娱乐页推广
+
+# 移动云盘与钱包
+http-response ^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos(?:\?|$) script-path=https://raw.githubusercontent.com/ZurlyQin/-/Plugins/ChinaMobileAds.js, requires-body=true, timeout=10, tag=中国移动 · 移动云盘广告位
+http-response ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner(?:\?|$) script-path=https://raw.githubusercontent.com/ZurlyQin/-/Plugins/ChinaMobileAds.js, requires-body=true, timeout=10, tag=中国移动 · 钱包横幅
+http-response ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery(?:\?|$) script-path=https://raw.githubusercontent.com/ZurlyQin/-/Plugins/ChinaMobileAds.js, requires-body=true, timeout=10, tag=中国移动 · 钱包角标
+
+[Mitm]
+hostname = client.app.coc.10086.cn, apm.app.coc.10086.cn, ad.mcloud.139.com, fintech.12580life.com, ddgksf2013.top, dev.coc.10086.cn
